@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Cliente | AFFC LEGAL</title>
+    <style>
+        :root {
+            --verde-oscuro: #0a2f1f;
+            --dorado: #b8924a;
+            --negro: #1a1a1a;
+            --blanco: #ffffff;
+            --gris-claro: #f8f9fa;
+            --rojo-alerta: #e74c3c;
+
+            /* Panel interior */
+            --verde: #0a2218;
+            --dorado2: #c9a227;
+            --gris-bg: #f4f3ef;
+            --gris-borde: #e5e3dc;
+            --texto: #0b2318;
+            --texto-sub: #888;
+            --rojo: #c0392b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Garamond', 'Georgia', serif;
+            background-color: var(--negro);
+            background-image: linear-gradient(135deg, #1a1a1a 0%, #0a2f1f 100%);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* ========== LOGIN (ORIGINAL) ========== */
+        .main-wrapper {
+            display: flex;
+            max-width: 1000px;
+            width: 95%;
+            background: var(--blanco);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            border: 1px solid var(--dorado);
+            min-height: 650px;
+        }
+
+        .side-image {
+            flex: 1;
+            background-image: url('https://images.unsplash.com/photo-1505664194779-8beaceb93744?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 40px;
+        }
+
+        .side-image::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to top, rgba(10, 47, 31, 0.85), transparent);
+        }
+
+        .image-text {
+            position: relative;
+            z-index: 1;
+            color: var(--dorado);
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .content-section {
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            background-color: var(--blanco);
+        }
+
+        .header-brand {
+            padding: 40px 20px 20px;
+            text-align: center;
+            background: var(--verde-oscuro);
+            border-bottom: 4px solid var(--dorado);
+        }
+
+        .logo-placeholder { max-width: 100px; margin-bottom: 10px; }
+        .firma-nombre { color: var(--dorado); font-size: 24px; font-weight: bold; letter-spacing: 4px; text-transform: uppercase; margin: 0; }
+
+        #loginView { padding: 20px 40px; }
+
+        .proceso-card {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--gris-claro);
+            border-left: 5px solid var(--verde-oscuro);
+            text-align: left;
+            color: var(--negro);
+        }
+
+        .proceso-card h4 { margin: 0 0 10px; color: var(--verde-oscuro); font-size: 14px; border-bottom: 1px solid var(--dorado); display: inline-block; text-transform: uppercase; }
+        .dato-linea { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 14px; }
+        .label { font-weight: bold; color: var(--verde-oscuro); }
+
+        input[type="password"] {
+            width: 100%; padding: 15px; margin-bottom: 15px; border: 1px solid #ccc; font-size: 16px; text-align: center; box-sizing: border-box;
+        }
+
+        .btn-main {
+            background-color: var(--verde-oscuro);
+            color: var(--dorado);
+            border: 1px solid var(--dorado);
+            padding: 16px;
+            width: 100%;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover { background-color: var(--dorado); color: var(--verde-oscuro); }
+
+        #loginError {
+            display: none;
+            font-size: 12px;
+            color: var(--rojo-alerta);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .firma-footer-info {
+            margin-top: auto; padding: 20px; text-align: center; font-size: 11px; color: #777;
+            border-top: 1px solid #eee; background: #fafafa;
+        }
+
+        @media (max-width: 768px) {
+            .main-wrapper { flex-direction: column; }
+            .side-image { height: 150px; flex: none; }
+        }
+
+        /* ========== PANEL PRINCIPAL ========== */
+        #panelScreen {
+            display: none;
+            width: 100vw;
+            min-height: 100vh;
+            background: var(--gris-bg);
+            flex-direction: row;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: var(--verde);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            border-right: 1px solid rgba(201,162,39,0.15);
+        }
+
+        .sb-logo {
+            padding: 28px 20px 20px;
+            border-bottom: 1px solid rgba(201,162,39,0.12);
+            text-align: center;
+        }
+
+        .sb-logo img { width: 52px; margin-bottom: 8px; }
+
+        .sb-logo-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--dorado);
+            letter-spacing: 3px;
+        }
+
+        .sb-logo-sub {
+            font-size: 9px;
+            color: rgba(201,162,39,0.4);
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+
+        .sb-nav { flex: 1; padding: 14px 0; }
+
+        .sb-sec {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: rgba(255,255,255,0.2);
+            padding: 10px 20px 4px;
+            font-weight: 500;
+        }
+
+        .sb-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            cursor: pointer;
+            border-left: 2.5px solid transparent;
+            transition: all 0.15s;
+        }
+
+        .sb-item:hover { background: rgba(201,162,39,0.07); }
+        .sb-item.active { background: rgba(201,162,39,0.1); border-left-color: var(--dorado); }
+
+        .sb-ic {
+            width: 32px; height: 32px;
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sb-ic svg { width: 16px; height: 16px; }
+
+        .sb-text { flex: 1; }
+        .sb-title { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.8); }
+        .sb-desc { font-size: 10px; color: rgba(255,255,255,0.3); margin-top: 1px; }
+
+        .sb-pill {
+            font-size: 9px;
+            font-weight: 600;
+            background: rgba(201,162,39,0.18);
+            color: var(--dorado);
+            padding: 2px 7px;
+            border-radius: 8px;
+        }
+
+        .sb-foot {
+            padding: 16px 20px;
+            border-top: 1px solid rgba(201,162,39,0.1);
+        }
+
+        .u-row { display: flex; align-items: center; gap: 9px; }
+
+        .u-av {
+            width: 34px; height: 34px; border-radius: 50%;
+            background: rgba(201,162,39,0.12);
+            border: 1.5px solid rgba(201,162,39,0.35);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 11px; font-weight: 600; color: var(--dorado);
+            flex-shrink: 0;
+        }
+
+        .u-name { font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 500; }
+        .u-role { font-size: 9px; color: rgba(255,255,255,0.28); }
+
+        .btn-logout {
+            margin-top: 12px;
+            width: 100%;
+            padding: 8px;
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 6px;
+            color: rgba(255,255,255,0.28);
+            font-size: 10px;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+            font-family: 'Jost', sans-serif;
+            transition: all 0.15s;
+        }
+
+        .btn-logout:hover { border-color: rgba(201,162,39,0.25); color: rgba(201,162,39,0.6); }
+
+        /* Main area */
+        .main-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--gris-borde);
+            padding: 14px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .top-title { font-size: 15px; font-weight: 600; color: var(--texto); }
+        .top-sub { font-size: 11px; color: var(--texto-sub); margin-top: 1px; }
+
+        .top-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #2ecc71;
+            display: inline-block;
+            margin-right: 6px;
+        }
+
+        .content-area { padding: 28px 32px; flex: 1; }
+
+        /* Banner */
+        .banner {
+            background: var(--verde);
+            border-radius: 12px;
+            padding: 22px 28px;
+            margin-bottom: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ban-h { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; color: #fff; margin-bottom: 4px; }
+        .ban-p { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+        .ban-badge {
+            background: rgba(201,162,39,0.15);
+            border: 1px solid rgba(201,162,39,0.3);
+            color: var(--dorado);
+            font-size: 10px;
+            font-weight: 600;
+            padding: 6px 14px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        /* Sección header */
+        .sec-hdr {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .sec-title {
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--texto);
+            letter-spacing: 1.5px;
+        }
+
+        /* Grid de tarjetas */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 26px;
+        }
+
+        .mod-card {
+            background: #fff;
+            border: 1px solid var(--gris-borde);
+            border-radius: 14px;
+            padding: 22px;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mod-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px; height: 100%;
+            background: var(--gris-borde);
+            transition: background 0.2s;
+        }
+
+        .mod-card:hover {
+            border-color: rgba(201,162,39,0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(10,34,24,0.07);
+        }
+
+        .mod-card:hover::before {
+            background: var(--dorado2);
+        }
+
+        .mod-card.card-docs::before { background: #185fa5; }
+        .mod-card.card-docs:hover::before { background: #185fa5; }
+
+        .mod-card.card-pagos::before { background: #b44a1e; }
+        .mod-card.card-pagos:hover::before { background: #b44a1e; }
+
+        .mod-card.card-gestion-l::before { background: #6b3fa0; }
+        .mod-card.card-gestion-l:hover::before { background: #6b3fa0; }
+
+        .mod-card.dark {
+            background: var(--verde);
+            border-color: transparent;
+        }
+
+        .mod-card.dark::before { background: var(--dorado2); }
+
+        .card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .card-ic {
+            width: 42px; height: 42px;
+            border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .card-ic svg { width: 20px; height: 20px; }
+
+        .card-badge {
+            font-size: 9px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 8px;
+            letter-spacing: 0.3px;
+        }
+
+        .b-gold { background: rgba(201,162,39,0.18); color: #8a6b10; }
+        .b-gold-inv { background: rgba(201,162,39,0.2); color: var(--dorado); }
+        .b-green { background: rgba(16,120,70,0.1); color: #0c6038; }
+        .b-blue { background: rgba(24,95,165,0.1); color: #0e4a8a; }
+        .b-purple { background: rgba(90,50,150,0.1); color: #5a2fa0; }
+        .b-amber { background: rgba(180,80,30,0.09); color: #8a3a0e; }
+
+        .card-title { font-size: 14px; font-weight: 600; color: var(--texto); margin-bottom: 5px; }
+        .card-title-w { color: #fff; }
+        .card-desc { font-size: 11px; color: var(--texto-sub); line-height: 1.55; margin-bottom: 16px; }
+        .card-desc-w { color: rgba(255,255,255,0.38); }
+
+        .card-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 12px;
+            border-top: 1px solid #f0ede5;
+        }
+
+        .card-foot-w { border-top-color: rgba(255,255,255,0.07); }
+
+        .stat-lbl { font-size: 9px; color: #bbb; letter-spacing: 0.5px; margin-bottom: 2px; }
+        .stat-lbl-w { color: rgba(255,255,255,0.28); }
+        .stat-val { font-size: 17px; font-weight: 600; color: var(--texto); }
+        .stat-val-w { color: var(--dorado); }
+
+        .card-arrow {
+            width: 28px; height: 28px;
+            border-radius: 7px;
+            background: var(--gris-bg);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 13px; color: var(--texto);
+        }
+
+        .card-arrow-w { background: rgba(201,162,39,0.15); color: var(--dorado); }
+
+        /* Mini stats */
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap: 10px;
+        }
+
+        .mini {
+            background: #fff;
+            border: 1px solid var(--gris-borde);
+            border-radius: 9px;
+            padding: 13px 15px;
+        }
+
+        .mini-lbl { font-size: 9px; color: #bbb; letter-spacing: 0.8px; margin-bottom: 5px; }
+        .mini-val { font-size: 19px; font-weight: 600; color: var(--texto); }
+        .mini-note { font-size: 9px; margin-top: 2px; }
+        .note-g { color: #0c6038; }
+        .note-a { color: #8a6b10; }
+
+        /* ========== MODALES ========== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(10,34,24,0.75);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.open { display: flex; }
+
+        .modal-box {
+            background: #fff;
+            width: 90%;
+            max-width: 680px;
+            border-radius: 12px;
+            overflow: hidden;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--gris-borde);
+        }
+
+        .modal-header {
+            background: var(--verde);
+            padding: 18px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 2px solid var(--dorado);
+            flex-shrink: 0;
+        }
+
+        .modal-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .modal-title h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--dorado);
+            letter-spacing: 1px;
+        }
+
+        .modal-close {
+            width: 30px; height: 30px;
+            border-radius: 6px;
+            background: rgba(201,162,39,0.1);
+            border: none;
+            color: var(--dorado);
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.15s;
+        }
+
+        .modal-close:hover { background: rgba(201,162,39,0.2); }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        thead th {
+            background: var(--verde);
+            color: var(--dorado);
+            padding: 11px 14px;
+            text-align: left;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            font-weight: 500;
+        }
+
+        tbody td {
+            padding: 11px 14px;
+            border-bottom: 1px solid #f0ede5;
+            color: var(--texto);
+        }
+
+        tbody tr:hover td { background: #fafaf7; }
+
+        .saldo-alerta { color: var(--rojo); font-weight: 600; }
+        .saldo-ok { color: #0c6038; font-weight: 600; }
+
+        .btn-ver {
+            font-size: 12px;
+            color: var(--verde);
+            font-weight: 600;
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: 'Jost', sans-serif;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            border-top: 1px solid var(--gris-borde);
+            flex-shrink: 0;
+        }
+
+        .btn-drive {
+            width: 100%;
+            padding: 11px;
+            background: var(--verde);
+            color: var(--dorado);
+            border: 1px solid var(--dorado);
+            font-family: 'Jost', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .btn-drive:hover { background: var(--dorado); color: var(--verde); }
+
+        /* ========== ANIMACIONES ========== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-in {
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .animate-in:nth-child(1) { animation-delay: 0s; }
+        .animate-in:nth-child(2) { animation-delay: 0.07s; }
+        .animate-in:nth-child(3) { animation-delay: 0.14s; }
+        .animate-in:nth-child(4) { animation-delay: 0.21s; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            #loginScreen { flex-direction: column; }
+            .login-left { height: 160px; flex: none; }
+            #panelScreen { flex-direction: column; }
+            .sidebar { width: 100%; min-height: unset; }
+            .sb-nav { display: flex; flex-wrap: wrap; padding: 8px; }
+            .sb-item { flex: 1; min-width: 140px; border-left: none; border-bottom: 2.5px solid transparent; }
+            .sb-item.active { border-bottom-color: var(--dorado); border-left: none; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .mini-grid { grid-template-columns: 1fr 1fr; }
+            .content-area { padding: 16px; }
+            .topbar { padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ==================== LOGIN (ORIGINAL) ==================== -->
+<div class="main-wrapper" id="loginScreen">
+    <div class="side-image">
+        <div class="image-text">AFFC LEGAL <br><small style="font-size: 0.8rem; font-weight: normal;">Alianza Estratégica</small></div>
+    </div>
+
+    <div class="content-section">
+        <div class="header-brand">
+            <img src="https://lh3.googleusercontent.com/PM7natXcelYg6Nbzs9fYRnSz-0HCl-7ctARYEUIEOTweibfjsSICHrS4JLtSnwtFinipQSocjWZAfJzk=s265-w265-h265" class="logo-placeholder" alt="Logo">
+            <h1 class="firma-nombre">AFFC LEGAL</h1>
+        </div>
+
+        <div id="loginView">
+            <div class="proceso-card">
+                <h4>INFORMACIÓN DE LA ALIANZA</h4>
+                <div class="dato-linea"><span class="label">CLIENTE:</span> <span id="info-cliente"></span></div>
+                <div class="dato-linea"><span class="label">MEMBRESÍA:</span> <span id="info-membresia"></span></div>
+            </div>
+
+            <input type="password" id="passInput" placeholder="Ingrese su contraseña" onkeydown="if(event.key==='Enter') validarIngreso()">
+            <button class="btn-main" onclick="validarIngreso()">INGRESAR AL PANEL</button>
+            <div id="loginError">Contraseña incorrecta. Por favor intente de nuevo.</div>
+
+            <p style="text-align: center; font-size: 12px; color: #888; margin-top: 20px;">
+                Si requiere asistencia técnica <a href="https://wa.link/hi644l" target="_blank" style="color: var(--verde-oscuro); font-weight: bold; text-decoration: underline;">contáctenos</a>
+            </p>
+        </div>
+
+        <div class="firma-footer-info">
+            <strong>ESTUDIO JURÍDICO AFFC LEGAL S.A.S.</strong><br>
+            "Justicia y Compromiso en cada Alianza."
+        </div>
+    </div>
+</div>
+
+<!-- ==================== PANEL ==================== -->
+<div id="panelScreen" style="display:none;">
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sb-logo">
+            <img src="https://lh3.googleusercontent.com/PM7natXcelYg6Nbzs9fYRnSz-0HCl-7ctARYEUIEOTweibfjsSICHrS4JLtSnwtFinipQSocjWZAfJzk=s265-w265-h265" alt="Logo">
+            <div class="sb-logo-name">AFFC LEGAL</div>
+            <div class="sb-logo-sub">· LEGAL TECH ·</div>
+        </div>
+
+        <div class="sb-nav">
+            <div class="sb-sec">Mi Portal</div>
+
+            <div class="sb-item active">
+                <div class="sb-ic" style="background:rgba(201,162,39,0.12);">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="2" width="7" height="7" rx="1.5"/><rect x="11" y="2" width="7" height="7" rx="1.5"/><rect x="2" y="11" width="7" height="7" rx="1.5"/><rect x="11" y="11" width="7" height="7" rx="1.5"/></svg>
+                </div>
+                <div class="sb-text">
+                    <div class="sb-title">Inicio</div>
+                    <div class="sb-desc">Panel general</div>
+                </div>
+            </div>
+
+            <div class="sb-item" onclick="abrirModal('modalServicios')">
+                <div class="sb-ic" style="background:rgba(16,120,70,0.1);">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="#107846" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="2" width="16" height="16" rx="2"/><path d="M6 7h8M6 11h8M6 15h5"/></svg>
+                </div>
+                <div class="sb-text">
+                    <div class="sb-title">Mis servicios Prioritarios</div>
+                    <div class="sb-desc">Estado de cada ítem</div>
+                </div>
+                <span class="sb-pill">4</span>
+            </div>
+
+            <div class="sb-item" id="sb-docs">
+                <div class="sb-ic" style="background:rgba(24,95,165,0.1);">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="#185fa5" stroke-width="1.6" stroke-linecap="round"><path d="M4 2h8l4 4v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M12 2v4h4M6 11h8M6 15h5"/></svg>
+                </div>
+                <div class="sb-text">
+                    <div class="sb-title">Mis documentos</div>
+                    <div class="sb-desc">Contratos y conceptos</div>
+                </div>
+            </div>
+
+            <div class="sb-item" onclick="abrirModal('modalFinanciero')">
+                <div class="sb-ic" style="background:rgba(180,80,30,0.09);">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="#b44a1e" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="5" width="16" height="12" rx="2"/><path d="M2 9h16"/><path d="M6 13h3M14 13h1"/></svg>
+                </div>
+                <div class="sb-text">
+                    <div class="sb-title">Mis pagos</div>
+                    <div class="sb-desc">Facturas y saldos</div>
+                </div>
+                <span class="sb-pill">1</span>
+            </div>
+
+            <div class="sb-item" id="sb-gestion">
+                <div class="sb-ic" style="background:rgba(90,50,150,0.09);">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="#6b3fa0" stroke-width="1.6" stroke-linecap="round"><path d="M18 13a2 2 0 0 1-2 2H6l-4 4V5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg>
+                </div>
+                <div class="sb-text">
+                    <div class="sb-title">Gestión Legal</div>
+                    <div class="sb-desc">Estructura jurídica</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sb-foot">
+            <div class="u-row">
+                <div class="u-av" id="u-initials">—</div>
+                <div>
+                    <div class="u-name" id="u-name-display">—</div>
+                    <div class="u-role">Cliente AFFC Legal</div>
+                </div>
+            </div>
+            <button class="btn-logout" onclick="cerrarSesion()">← Cerrar Sesión Segura</button>
+        </div>
+    </nav>
+
+    <!-- Área principal -->
+    <div class="main-area">
+        <div class="topbar">
+            <div>
+                <div class="top-title">Mi Portal de Servicios</div>
+                <div class="top-sub"><span class="top-dot"></span>Sesión activa · <span id="fecha-hoy"></span></div>
+            </div>
+        </div>
+
+        <div class="content-area">
+            <div class="banner animate-in">
+                <div>
+                    <div class="ban-h" id="ban-bienvenida">Bienvenidos</div>
+                    <div class="ban-p" id="ban-sub">4 servicios activos · 0 pagos pendiente · Propuesta vigente</div>
+                </div>
+                <div class="ban-badge">Portal Activo</div>
+            </div>
+
+            <div class="sec-hdr">
+                <div class="sec-title">ACCESO RÁPIDO</div>
+            </div>
+
+            <div class="cards-grid">
+                <div class="mod-card dark animate-in" onclick="abrirModal('modalServicios')">
+                    <div class="card-top">
+                        <div class="card-ic" style="background:rgba(201,162,39,0.15);">
+                            <svg viewBox="0 0 22 22" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="2" width="16" height="18" rx="2"/><path d="M7 7h8M7 11h8M7 15h5"/></svg>
+                        </div>
+                        <span class="card-badge b-gold-inv">4 Principales Servicios</span>
+                    </div>
+                    <div class="card-title card-title-w">Mis servicios Prioritarios</div>
+                    <div class="card-desc card-desc-w">Estado de cada ítem contratado: contratos laborales, reforma estatutaria, acuerdo de corresponsabilidad y estudio de menores.</div>
+                    <div class="card-foot card-foot-w">
+                        <div>
+                            <div class="stat-lbl stat-lbl-w"> Pendiente </div>
+                            <div class="stat-val stat-val-w">4</div>
+                        </div>
+                        <div class="card-arrow card-arrow-w">→</div>
+                    </div>
+                </div>
+
+                <div class="mod-card card-docs animate-in" id="card-docs">
+                    <div class="card-top">
+                        <div class="card-ic" style="background:rgba(24,95,165,0.09);">
+                            <svg viewBox="0 0 22 22" fill="none" stroke="#185fa5" stroke-width="1.6" stroke-linecap="round"><path d="M4 2h10l4 4v14a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z"/><path d="M14 2v4h4M7 11h8M7 15h5"/></svg>
+                        </div>
+                        <span class="card-badge b-blue">Drive</span>
+                    </div>
+                    <div class="card-title">Mis documentos</div>
+                    <div class="card-desc">Contrato y documentos aportados</div>
+                    <div class="card-foot">
+                        <div>
+                            <div class="stat-lbl">Repositorio</div>
+                            <div class="stat-val" style="font-size:13px;margin-top:3px;">Google Drive</div>
+                        </div>
+                        <div class="card-arrow">↗</div>
+                    </div>
+                </div>
+
+                <div class="mod-card card-pagos animate-in" onclick="abrirModal('modalFinanciero')">
+                    <div class="card-top">
+                        <div class="card-ic" style="background:rgba(180,80,30,0.08);">
+                            <svg viewBox="0 0 22 22" fill="none" stroke="#b44a1e" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="5" width="18" height="14" rx="2"/><path d="M2 10h18"/><path d="M6 15h3M14 15h2"/></svg>
+                        </div>
+                        <span class="card-badge b-amber">1 Pendiente</span>
+                    </div>
+                    <div class="card-title">Mis pagos</div>
+                    <div class="card-desc">Historial de pagos realizados y saldo pendiente por los servicios contratados con AFFC Legal.</div>
+                    <div class="card-foot">
+                        <div>
+                            <div class="stat-lbl">Saldo pendiente</div>
+                            <div class="stat-val" style="font-size:13px;" id="saldo-display">$3.100.000</div>
+                        </div>
+                        <div class="card-arrow">→</div>
+                    </div>
+                </div>
+
+                <div class="mod-card card-gestion-l animate-in" id="card-gestion">
+                    <div class="card-top">
+                        <div class="card-ic" style="background:rgba(90,50,150,0.08);">
+                            <svg viewBox="0 0 22 22" fill="none" stroke="#6b3fa0" stroke-width="1.6" stroke-linecap="round"><path d="M20 14a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                        </div>
+                        <span class="card-badge b-purple">Disponible</span>
+                    </div>
+                    <div class="card-title">Gestión Legal</div>
+                    <div class="card-desc">Estructura jurídica, estatutos y carpeta de gestión. Acceso directo a su carpeta en Drive.</div>
+                    <div class="card-foot">
+                        <div>
+                            <div class="stat-lbl">Abogado asignado</div>
+                            <div class="stat-val" style="font-size:13px;margin-top:3px;">Sebastían Rios</div>
+                        </div>
+                        <div class="card-arrow">↗</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sec-hdr">
+                <div class="sec-title">RESUMEN DE PROPUESTA</div>
+            </div>
+
+            <div class="mini-grid">
+                <div class="mini">
+                    <div class="mini-lbl">CONTRATOS LABORALES</div>
+                    <div class="mini-val">3</div>
+                    <div class="mini-note note-a">En estructuración</div>
+                </div>
+                <div class="mini">
+                    <div class="mini-lbl">CONCEPTOS JURÍDICOS</div>
+                    <div class="mini-val">4</div>
+                    <div class="mini-note note-a">Por entregar</div>
+                </div>
+                <div class="mini">
+                    <div class="mini-lbl">TIPO MEMBRESÍA</div>
+                    <div class="mini-val" style="font-size:15px;">Basic</div>
+                    <div class="mini-note" style="color:#aaa;">+ IVA · AFFC Legal</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL: MIS SERVICIOS ===== -->
+<div id="modalServicios" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-title">
+                <svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="2" width="16" height="18" rx="2"/><path d="M7 7h8M7 11h8M7 15h5"/></svg>
+                <h3>Mis Servicios Prioritarios</h3>
+            </div>
+            <button class="modal-close" onclick="cerrarModal('modalServicios')">✕</button>
+        </div>
+        <div class="modal-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Servicio</th>
+                        <th>Valor</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Auditoría y formalización de 3 contratos laborales + concepto jurídico</td>
+                        <td>Cubierto</td>
+                        <td><span style="color:#8a6b10;font-weight:600;">Pendiente</span></td>
+                    </tr>
+                    <tr>
+                        <td>Análisis legal sobre reforma estatutaria y responsabilidades</td>
+                        <td>Cubierto</td>
+                        <td><span style="color:#8a6b10;font-weight:600;"> Pendiente </span></td>
+                    </tr>
+                    <tr>
+                        <td>Consultoría y redacción de acuerdo de corresponsabilidad</td>
+                        <td>Cubierto</td>
+                        <td><span style="color:#8a6b10;font-weight:600;"> Pendiente </span></td>
+                    </tr>
+                    <tr>
+                        <td>Estudio de viabilidad legal para vinculación de menores</td>
+                        <td>Cubierto</td>
+                        <td><span style="color:#8a6b10;font-weight:600;"> Pendiente </span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Total</strong></td>
+                        <td><strong>Cubierto</strong></td>
+                        <td> IVA Aplicado</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="font-size:12px;color:#999;margin-top:8px;">Los contratos y conceptos se entregarán por escrito, con retroalimentación verbal.</p>
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL: FINANCIERO ===== -->
+<div id="modalFinanciero" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-header">
+            <div class="modal-title">
+                <svg width="18" height="18" viewBox="0 0 22 22" fill="none" stroke="#c9a227" stroke-width="1.6" stroke-linecap="round"><rect x="2" y="5" width="18" height="14" rx="2"/><path d="M2 10h18"/><path d="M6 15h3M14 15h2"/></svg>
+                <h3>Estado Financiero</h3>
+            </div>
+            <button class="modal-close" onclick="cerrarModal('modalFinanciero')">✕</button>
+        </div>
+        <div class="modal-body">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Concepto</th>
+                        <th>Cuotas</th>
+                        <th>Pagado</th>
+                        <th>Saldo</th>
+                    </tr>
+                </thead>
+                <tbody id="bodyFinanzas"></tbody>
+            </table>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-drive" id="btn-financiero-drive">VER SOPORTES EN DRIVE ↗</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // CONFIGURACIÓN DE DATOS DEL CLIENTE
+    // ==========================================
+    const DATA = {
+        cliente: "ASOZUAQUE EDUCACION EXPERIENCIAL",
+        membresia: "PLAN BASIC",
+        passwordCorrecta: "902033488",
+
+        linkGestionLegal: "https://drive.google.com/drive/folders/1YxZa8twkQ75JlQ7Gz_gJggMOlue8bAxA?usp=sharing",
+        linkBiblioteca: "https://drive.google.com/drive/folders/1TeI0bzIQLaNWrPEtInqJfxzIIJPwL6tX?usp=sharing",
+        linkFinancieroDrive: "https://drive.google.com/drive/folders/1y15K-XPRjpepsiQ2c-z7HDLALWchUtXD?usp=sharing",
+
+        finanzas: [
+            { concepto: "Afiliación", cuotas: "1", pagado: "$250.000", saldo: 0 },
+            { concepto: "Mensualidad Abril 08/02–26/04", cuotas: "1", pagado: "$550.000 + IVA", saldo: 0 }
+        ]
+    };
+
+    // Poblar login
+    document.getElementById("info-cliente").innerText = DATA.cliente;
+    document.getElementById("info-membresia").innerText = DATA.membresia;
+
+    // Fecha actual
+    const hoy = new Date();
+    const opciones = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    document.getElementById("fecha-hoy").innerText = hoy.toLocaleDateString('es-CO', opciones);
+
+    function validarIngreso() {
+        const pass = document.getElementById("passInput").value;
+        const err = document.getElementById("loginError");
+        if (pass === DATA.passwordCorrecta) {
+            err.style.display = "none";
+            iniciarPanel();
+        } else {
+            err.style.display = "block";
+            document.getElementById("passInput").value = "";
+        }
+    }
+
+    function iniciarPanel() {
+        // Ocultar login (main-wrapper), mostrar panel
+        document.getElementById("loginScreen").style.display = "none";
+        document.body.style.display = "block";
+        document.body.style.background = "#f4f3ef";
+        const panel = document.getElementById("panelScreen");
+        panel.style.display = "flex";
+
+        // Nombre del cliente
+        const nombre = DATA.cliente;
+        const iniciales = nombre.split(' ').map(w => w[0]).join('').substring(0,2).toUpperCase();
+        document.getElementById("ban-bienvenida").innerText = "Bienvenidos, " + nombre;
+        document.getElementById("u-name-display").innerText = nombre;
+        document.getElementById("u-initials").innerText = iniciales;
+
+        // Calcular saldo total pendiente
+        const saldoTotal = DATA.finanzas.reduce((s, f) => s + (f.saldo || 0), 0);
+        if (saldoTotal > 0) {
+            document.getElementById("saldo-display").innerText = "$" + saldoTotal.toLocaleString('es-CO');
+        } else {
+            document.getElementById("saldo-display").innerText = "Al día";
+            document.getElementById("saldo-display").style.color = "#0c6038";
+        }
+
+        // Configurar links directos
+        document.getElementById("card-docs").onclick = () => window.open(DATA.linkBiblioteca, '_blank');
+        document.getElementById("sb-docs").onclick = () => window.open(DATA.linkBiblioteca, '_blank');
+        document.getElementById("card-gestion").onclick = () => window.open(DATA.linkGestionLegal, '_blank');
+        document.getElementById("sb-gestion").onclick = () => window.open(DATA.linkGestionLegal, '_blank');
+        document.getElementById("btn-financiero-drive").onclick = () => window.open(DATA.linkFinancieroDrive, '_blank');
+
+        // Cargar tabla financiera
+        const bodyF = document.getElementById("bodyFinanzas");
+        bodyF.innerHTML = DATA.finanzas.map(f => `
+            <tr>
+                <td>${f.concepto}</td>
+                <td>${f.cuotas}</td>
+                <td>${f.pagado}</td>
+                <td class="${f.saldo > 0 ? 'saldo-alerta' : 'saldo-ok'}">
+                    ${f.saldo > 0 ? '$' + f.saldo.toLocaleString('es-CO') : 'Pagado'}
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    function abrirModal(id) {
+        document.getElementById(id).classList.add('open');
+    }
+
+    function cerrarModal(id) {
+        document.getElementById(id).classList.remove('open');
+    }
+
+    function cerrarSesion() {
+        document.getElementById("panelScreen").style.display = "none";
+        document.body.style.display = "flex";
+        document.body.style.background = "";
+        document.getElementById("loginScreen").style.display = "flex";
+        document.getElementById("passInput").value = "";
+    }
+
+    // Cerrar modal al hacer clic fuera
+    document.querySelectorAll('.modal-overlay').forEach(overlay => {
+        overlay.addEventListener('click', function(e) {
+            if (e.target === this) this.classList.remove('open');
+        });
+    });
+</script>
+</body>
+</html>
